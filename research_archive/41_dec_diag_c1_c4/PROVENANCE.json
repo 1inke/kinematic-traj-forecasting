@@ -1,0 +1,24 @@
+{
+  "study": "DEC-DIAG-C1-C4",
+  "scope": "ETH_UCY_RAW_UNTRUNCATED_DIAGNOSTICS_C1_TO_C4",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "c1_c3_c4_training": {
+      "platform": "google_colab",
+      "accelerator": "Tesla T4",
+      "total_jobs": 24,
+      "elapsed_sec": 913.5109782309999
+    },
+    "c2_zero_training_audit": {
+      "platform": "local_workstation",
+      "accelerator": "NVIDIA GeForce RTX 5070",
+      "checkpoints_evaluated": 45,
+      "elapsed_sec": 160.20877660000042
+    }
+  },
+  "excluded_artifacts": [
+    "Raw ETH/UCY coordinate files and checkpoints (*.pt/*.pth/*.npz)",
+    "Per-window error CSVs (*.csv.gz) and Colab execution logs (*.log)"
+  ]
+}

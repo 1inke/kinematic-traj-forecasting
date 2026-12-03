@@ -4,6 +4,18 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Reference-admitted Top-p sparse encoder 5-fold validation (2026-12-03)
+
+Kaggle 双 T4 完成参照准入 Top-p 二次稀疏编码器（`R_mirror_prior` + `univ` 2×2 因子拆解 + `E-R2/3/4/5`）五折全量验证（**76/76 `PASS`**，0 NaN/Inf）。五折宏平均上 `R_mirror_prior` 将 `J_cov` 推升至 **`56.04%`**（vs `M1_free_ste 54.73%`），并在 `hotel/zara01/zara02` 分别取得 `+1.48/+2.83/+1.85 pp` 显著覆盖增益，同时在全部 5 折显著压低干扰物准入（`E-R2`）并修复反事实因果倒挂（`E-R3`）；反例与瓶颈在于：`ref_cutoff` 终止占比达 `73.3%`、`nonsolo_zero_nb_rate` 升至 `11.71%`，且 `eth` s42 单种子退化（`-21.75% minADE`）与拥挤折 `univ` 略降（`50.47% vs 50.83%`）拉低 5 折 `minADE/minFDE` 均值（`0.2344/0.3843` vs `0.2317/0.3807`），`univ` 2×2 拆解将其定位至 `logit_prior` 硬截断而非 `mirror_ste`。
+
+[设计、五折汇总与复核](research_archive/42_enc_ref_topp_ethucy/) · [状态](research_archive/42_enc_ref_topp_ethucy/STATUS.json)
+
+## Route B decoder diagnostics C1–C4 (2026-12-03)
+
+Colab T4（**24/24 `PASS`**）与本机 RTX 5070 零训练旁路审计（`45` Phase 40 ckpt，`max_fidelity_ade_diff=9.87e-08`）完成 Phase 40 路线 B 解码器机制诊断。C1 五折同配置显示 `D0..D3` 宏观均优于 `ART_M1_v2b`（仅 `univ` 例外）；C3 在 `univ` 将编码池化特征 `h_pool` 喂回 `ART`（`ART_h_pool_M1`：`0.2170 / 0.3805 / 48.27%`）显著反超 `Phase 40 ART`（`+1.57 pp`）与 `D0_E_only_M1`（`44.05%`，`+4.22 pp`），直接定位出路线 B 在 `univ` 落后的根因是丢弃 `h_pool` 而非时空结构本身弱。
+
+[诊断结果、代码与复核](research_archive/41_dec_diag_c1_c4/) · [状态](research_archive/41_dec_diag_c1_c4/STATUS.json)
+
 ## Route B stabilized timeline decoder v2B (2026-12-03)
 
 在 Kaggle 双 T4 上完成路线 B 轻量化稳定时间线解码器五折验证（**72/72 `PASS`**，0 NaN/Inf，0 种子塌缩）。五折宏观均值下，`D1_v2b_M1` 达 `minADE 0.2147`、`D3_v2b_M1` 达 `minFDE 0.3514 / J_cov 55.44% / jerk_p95 2.515`，相对 Phase 38 `EncoderV22Spec + ART` 五折宏观均值（`0.2331 / 0.3846 / 55.09% / 5.142`）在精度与运动学平滑度上大幅改善；反例是高密度 `univ` 折同损失下 `ART_M1_v2b`（`0.2185 / 0.3854 / 46.70%`）仍高于 `D3_v2b_M1`（`0.2216 / 0.4023 / 44.74%`），且损失权重/退火调和影响待单列消融。
