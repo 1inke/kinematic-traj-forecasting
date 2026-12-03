@@ -4,6 +4,36 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Route B stabilized timeline decoder v2B (2026-12-03)
+
+在 Kaggle 双 T4 上完成路线 B 轻量化稳定时间线解码器五折验证（**72/72 `PASS`**，0 NaN/Inf，0 种子塌缩）。五折宏观均值下，`D1_v2b_M1` 达 `minADE 0.2147`、`D3_v2b_M1` 达 `minFDE 0.3514 / J_cov 55.44% / jerk_p95 2.515`，相对 Phase 38 `EncoderV22Spec + ART` 五折宏观均值（`0.2331 / 0.3846 / 55.09% / 5.142`）在精度与运动学平滑度上大幅改善；反例是高密度 `univ` 折同损失下 `ART_M1_v2b`（`0.2185 / 0.3854 / 46.70%`）仍高于 `D3_v2b_M1`（`0.2216 / 0.4023 / 44.74%`），且损失权重/退火调和影响待单列消融。
+
+[设计、结果与复核](research_archive/40_dec_timeline_v2_route_b/) · [状态](research_archive/40_dec_timeline_v2_route_b/STATUS.json)
+
+## Timeline-continuation decoder v1 — `univ` collapse diagnosis (2026-12-02)
+
+Kaggle 双 T4 完成初版时间线续写意图-状态解耦解码器五折验证（**78/78 `PASS`**），记为高价值科学阴性结果（`SUCCESS_SCIENTIFIC_NEGATIVE`）。`v1`（`223k` 重耦合解码器 + `w_ts=1.0, w_cls=1.0` + 纯硬 WTA）在 `univ` 出现死模式塌缩（`D3_timeline_vel_M1`: `minADE 0.3393 / minFDE 0.6869 / J_cov 37.52%`），降权诊断（`w_ts=0.5 / 0.0`）定位出辅助损失淹没回归与缺失残差旁路的根因，直接指导 Phase 40 改造。
+
+[实验、诊断与复核](research_archive/39_dec_timeline_v1_ethucy/) · [状态](research_archive/39_dec_timeline_v1_ethucy/STATUS.json)
+
+## Encoder v2.2 Spec 5-fold untruncated ETH/UCY validation (2026-12-02)
+
+Kaggle 双 T4 完成修订版稀疏交互编码器 `EncoderV22Spec`（`temporal_self_attn` + 自环 sink Top-p + 边感知稀疏空间注意力）五折验证（**96/96 `PASS`**）。在拥挤折 `univ` 上，`M1_v22s_L1_p09` 将平均活跃邻居从 `full_tsa_L1` 的 `38.15` 压缩至 `11.31`（`-70.4%`）且 `J_cov` 升至 `50.72%`（vs `49.58%`），并在 T4 `N=128` 显著提速、避免 `N=256` 稠密 `OOM`；五折宏观均值 `0.2331 / 0.3846 / 55.09%`，并如实记录稀疏折相对 Phase 37 `gated_recurrence` 的退步。
+
+[设计、结果与复核](research_archive/38_enc_v22_spec_ethucy/) · [状态](research_archive/38_enc_v22_spec_ethucy/STATUS.json)
+
+## Encoder v2.2 Internal Bugfix 5-fold local baseline (2026-12-01)
+
+本机 RTX 5070 完成修复帧处理与梯度隔离缺陷的 `Encoder v2.2i` 五折基线（**63/63 `PASS`**）。`M1_v22_clean_p09` 五折宏观均值为 `minADE 0.2294 / minFDE 0.3726 / J_cov 55.94% / mean_k_star 7.48`。
+
+[结果与复核](research_archive/37_enc_v22_internal_5fold/) · [状态](research_archive/37_enc_v22_internal_5fold/STATUS.json)
+
+## Encoder v2.1 5-fold untruncated ETH/UCY validation (2026-12-01)
+
+Kaggle 双 T4 完成首版动态锚点 + 自环 Top-p 稀疏编码器 `Encoder v2.1` 五折评测（**87/87 `PASS`**）。`M1_elite_L1_p09` 五折宏观均值为 `minADE 0.2297 / minFDE 0.3758 / J_cov 55.23%`，并附 `V21_EFFICIENCY` T4 稀疏缩放基准。
+
+[结果与复核](research_archive/36_enc_v21_ethucy/) · [状态](research_archive/36_enc_v21_ethucy/STATUS.json)
+
 ## R1 encoder C1/C2 and cascade cover-order decoder screening (2026-11-28)
 
 Kaggle 双 T4 完成研究一编码端（`E0..E6` + `V2` 稀疏缩放，21 组）与解码/联合端（`M0..M6, JM4`，24 组）的 `C0` 筛选（仅 ETH/UCY）。编码端关系令牌（`E0 vs E1`）带来 `minFDE +1.28%`（CI `[+0.10%, +2.42%]`），`C2` 物理时间偏置未带来精度收益（`-0.76%`），`V2` 证实 `N=128` 提速 `6.93×` 且 `N=256` 稀疏零 `OOM`。解码端 `M4` 较 `M0` 使 `J_cov +5.37 pp`、`minFDE@20 +5.51%`、`cov_sel@3/5 +5.96%/+5.09%`、`fast J_cov +12.18 pp`（`JM4 +14.29 pp`），且 `M4 vs M5` 证实冗余特征显著有效（`G4=true`），但伴随 `Top1_FDE -4.66%` 代价且 `G1–G3/G5` 未同时达标（`DECODER_STAGE1_PASS=false`），暂未启动五折。
