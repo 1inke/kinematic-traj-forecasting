@@ -1,0 +1,27 @@
+{
+  "study": "ENC-ANC-SUP-ETHUCY",
+  "scope": "ETH_UCY_RAW_UNTRUNCATED_GT_ENCOUNTER_ANCHOR_SUPERVISION_S_U_S_Z",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "full_suite_training_and_eval": {
+      "platform": "local_workstation",
+      "accelerator": "NVIDIA GeForce RTX 5070",
+      "total_jobs": 26,
+      "elapsed_sec": 5926.687999999998
+    }
+  },
+  "preflight_checks": {
+    "status": "ALL_ANC_SUP_PREFLIGHT_PASSED",
+    "se2_equivariance_max_diff_eval": 4.77e-07,
+    "nontarget_label_mask_leakage": 0.0,
+    "grad_isolated_to_offset_head": true,
+    "mc2_identical_params": 110100,
+    "mc3_ep1_step0_max_diff": 0.0,
+    "mini_e2e_runs_passed": 26
+  },
+  "excluded_artifacts": [
+    "Raw ETH/UCY coordinate files and checkpoints (*.pt/*.pth/*.npz)",
+    "Per-window error CSVs (*.csv.gz), ref_top5 caches (ref_assets/*.npz), and local logs (*.log)"
+  ]
+}

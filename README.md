@@ -4,6 +4,12 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## GT future-encounter anchor supervision (EXP-ANC-SUP, 2026-12-05)
+
+本机 RTX 5070 完成 `EXP-ANC-SUP`（`M_cap=16` 动态锚点加显式 GT 未来相遇偏移监督）在 `S-U`（`univ/test`）与 `S-Z`（`zara01` + `students` 稠密验证集）的全量 26 组实验（**26/26 `PASS`**，0 NaN/Inf，`PRECHECK_PC1_PC3` 通过，`MC2–MC4` 严格校验参数 `110,100` 与 `ep1_step0_traj` 差值 `0.0`），预注册结论判定为 **`INEFFECTIVE`**（高价值科学阴性结论）。在 `S-U` 拥挤测试集上，监督组 `A3`（`M1_v22s_gtanc_p09`：`0.2201 / 0.3838 / 50.69%`）相对无监督自由锚点 `A2`（`0.2198 / 0.3826 / 50.71%`）显著挽回近场召回崩塌（`E2c +12.73 pp`、`MC5 +11.63 pp`），相对固定锚点 `A0`（`0.2192 / 0.3821 / 50.47%`）推动锚点位移 `MC1=1.948m` 并提升 `E2b` 召回 `+7.95 pp`，但 `E2c` 仅 `+0.58 pp`（未达 `+1.0 pp` 阈值，且呈 `students003 +1.26 pp / students001 +0.14 pp` 录制分裂），未能转化为下游稠密 `minADE/minFDE/J_cov`（`-0.47% / -0.44% / +0.25 pp`）改善；`S-Z` 验证集复现完全一致的机制分化。
+
+[设计、结果与复核](research_archive/43_enc_anc_sup_ethucy/) · [状态](research_archive/43_enc_anc_sup_ethucy/STATUS.json)
+
 ## Reference-admitted Top-p sparse encoder 5-fold validation (2026-12-03)
 
 Kaggle 双 T4 完成参照准入 Top-p 二次稀疏编码器（`R_mirror_prior` + `univ` 2×2 因子拆解 + `E-R2/3/4/5`）五折全量验证（**76/76 `PASS`**，0 NaN/Inf）。五折宏平均上 `R_mirror_prior` 将 `J_cov` 推升至 **`56.04%`**（vs `M1_free_ste 54.73%`），并在 `hotel/zara01/zara02` 分别取得 `+1.48/+2.83/+1.85 pp` 显著覆盖增益，同时在全部 5 折显著压低干扰物准入（`E-R2`）并修复反事实因果倒挂（`E-R3`）；反例与瓶颈在于：`ref_cutoff` 终止占比达 `73.3%`、`nonsolo_zero_nb_rate` 升至 `11.71%`，且 `eth` s42 单种子退化（`-21.75% minADE`）与拥挤折 `univ` 略降（`50.47% vs 50.83%`）拉低 5 折 `minADE/minFDE` 均值（`0.2344/0.3843` vs `0.2317/0.3807`），`univ` 2×2 拆解将其定位至 `logit_prior` 硬截断而非 `mirror_ste`。
