@@ -1,0 +1,24 @@
+{
+  "study": "SELF-AUDIT-2-V22",
+  "scope": "ETH_UCY_V22_INTERACTION_DEPENDENCE_HETEROGENEITY_A1_TO_A4",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "upstream_cache_source": "research_archive/44_self_audit_v22 (per_run_cache + split_meta from EXP-SELF-AUDIT)",
+  "checkpoint_sources": {
+    "phase42_kaggle_t4": 45,
+    "phase43_local_rtx5070": 3,
+    "total_a4_inference_tasks": 48,
+    "mc_i3_9_spot_checks": 5
+  },
+  "execution_backend": {
+    "platform": "local_workstation",
+    "accelerator": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "a1_a3_mode": "zero_new_inference_cpu_reconstruction",
+    "a4_mode": "zero_training_i3_same_place_different_time_eval"
+  },
+  "excluded_artifacts": [
+    "per_window_features.npz (~3.2 MB binary per-window array)",
+    "i3_cache/*.npz (48 binary per-run I3 metric arrays)",
+    "a4_run.log, I3_STATUS.json, and PILOT_HOTEL_A1_A3.json"
+  ]
+}

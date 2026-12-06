@@ -4,6 +4,12 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Interaction dependence heterogeneity follow-ups A1–A4 (EXP-SELF-AUDIT-2, 2026-12-06)
+
+在 `EXP-SELF-AUDIT`（Phase 44）的基础上完成 A1–A4 四项追加分析（CPU 重建 + 本机 RTX 5070 48 次 `I3` 同地异时 GPU 推理；`MC0`/`MC-A1-1..3` 误差 `0.0`，`MC-I3-9` 抽检误差 `<= 5.19e-08`）：**A1（`SUPPORT_A_DISTRACTED`，全 4 组全 5 折一致）**：`hard_no` 直行样本在 `I2a` 下主要由低 CV 威胁陌生人（`L` 箱 `tau > 2.5m`）带偏，`full_tsa_L1` 5 折 `L` 箱 `+0.2962 m`（vs `H` 箱 `+0.1542 m`，同箱 `I1 -0.0142 m`）；**A2**：按 `20` 轨迹门槛，剔除 `eth` 后的 4 折宏平均上 `hard_yes`（`+8.14%..+11.54%`）、`enc_approach_and_hard`（`+18.97%..+31.06%`）与 `fast_gt13`（`+6.88%..+10.92%`）95% CI 全严格 $>0$；**A3（`NOT_WORTH`，全 4 组一致）**：纯观测门 `G2_R1/R2` 留一折收益分别为 `+2.54%` / `+6.68%`，AUROC 仅 `0.662`（与 CSRS1 `0.63–0.64` 一致）；**A4（`PATH_BORROWING_II`，“借路”占主导）**：在通过 `MC-I3-2 >= 80%` 与 `MC-I3-7` 的可靠 3 折（`eth, hotel, zara01`）`hard_yes` 上，保留比例 `RF = (I1 - I3)/(I1 - I0)` 达 `full_tsa_L1 +0.849`、`R_mirror_prior +0.957`（`p43 A0` 在 `univ` 为 `+0.915`；`zara02` 因 `MC-I3-7` 失效标为 `INVALID_MC_I3_7`）。
+
+[设计、结果与复核](research_archive/45_self_audit2_v22/) · [状态](research_archive/45_self_audit2_v22/STATUS.json)
+
 ## Zero-training interaction dependence audit (EXP-SELF-AUDIT, 2026-12-06)
 
 本机 RTX 5070 完成对 Phase 42（66 ckpt）与 Phase 43（15 ckpt）共 **81 个模型 / 87 项评测任务**的零训练交互依赖审计（`I0` 原样 / `I1` 切断邻居只看自己 / `I2a` 同场地几何匹配换人 / `I2b` 100% 跨录制对照；全 87 项通过 `MC1 < 1e-5` 与孤立目标 `MC3 = 0.0` 校验）。预注册 §4 判定在 Phase 42 五折宏平均上均为 **`INCONCLUSIVE_BETWEEN_THRESHOLDS`**（`full_tsa_L1`: `I1 +8.08% CI[+1.98,+17.64]`、`I2a +26.62%`；`R_mirror_prior`: `I1 +4.76% CI[+1.00,+9.35]`、`I2a +17.67%`），根源在于极端跨折分化：`eth` 少数强相遇轨迹主导了五折均值（`+16.97%..+35.40%`），剔除 `eth` 后的 4 折 `I1 minFDE` 均值仅 `+0.31%..+1.71%`；高拥挤 `univ` 全 9 组呈稳定小幅正依赖（Phase 43 `A0` `I1 +2.95% CI[+2.13,+3.81]`），但无相遇与有相遇样本依赖相近；`hotel/zara01/zara02` 去掉邻居误差几乎不变甚至升高 `J_cov`（`+1.17..+4.10 pp`），但换成错误邻居（`I2a/I2b` 剔除 `<0.3 m` 冲突后仍恶化 `+12.6%..+37.9%`），证明“错塞无关邻居比完全不看邻居破坏大得多”。
