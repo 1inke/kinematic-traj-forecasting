@@ -4,6 +4,12 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Zero-training interaction dependence audit (EXP-SELF-AUDIT, 2026-12-06)
+
+本机 RTX 5070 完成对 Phase 42（66 ckpt）与 Phase 43（15 ckpt）共 **81 个模型 / 87 项评测任务**的零训练交互依赖审计（`I0` 原样 / `I1` 切断邻居只看自己 / `I2a` 同场地几何匹配换人 / `I2b` 100% 跨录制对照；全 87 项通过 `MC1 < 1e-5` 与孤立目标 `MC3 = 0.0` 校验）。预注册 §4 判定在 Phase 42 五折宏平均上均为 **`INCONCLUSIVE_BETWEEN_THRESHOLDS`**（`full_tsa_L1`: `I1 +8.08% CI[+1.98,+17.64]`、`I2a +26.62%`；`R_mirror_prior`: `I1 +4.76% CI[+1.00,+9.35]`、`I2a +17.67%`），根源在于极端跨折分化：`eth` 少数强相遇轨迹主导了五折均值（`+16.97%..+35.40%`），剔除 `eth` 后的 4 折 `I1 minFDE` 均值仅 `+0.31%..+1.71%`；高拥挤 `univ` 全 9 组呈稳定小幅正依赖（Phase 43 `A0` `I1 +2.95% CI[+2.13,+3.81]`），但无相遇与有相遇样本依赖相近；`hotel/zara01/zara02` 去掉邻居误差几乎不变甚至升高 `J_cov`（`+1.17..+4.10 pp`），但换成错误邻居（`I2a/I2b` 剔除 `<0.3 m` 冲突后仍恶化 `+12.6%..+37.9%`），证明“错塞无关邻居比完全不看邻居破坏大得多”。
+
+[设计、结果与复核](research_archive/44_self_audit_v22/) · [状态](research_archive/44_self_audit_v22/STATUS.json)
+
 ## GT future-encounter anchor supervision (EXP-ANC-SUP, 2026-12-05)
 
 本机 RTX 5070 完成 `EXP-ANC-SUP`（`M_cap=16` 动态锚点加显式 GT 未来相遇偏移监督）在 `S-U`（`univ/test`）与 `S-Z`（`zara01` + `students` 稠密验证集）的全量 26 组实验（**26/26 `PASS`**，0 NaN/Inf，`PRECHECK_PC1_PC3` 通过，`MC2–MC4` 严格校验参数 `110,100` 与 `ep1_step0_traj` 差值 `0.0`），预注册结论判定为 **`INEFFECTIVE`**（高价值科学阴性结论）。在 `S-U` 拥挤测试集上，监督组 `A3`（`M1_v22s_gtanc_p09`：`0.2201 / 0.3838 / 50.69%`）相对无监督自由锚点 `A2`（`0.2198 / 0.3826 / 50.71%`）显著挽回近场召回崩塌（`E2c +12.73 pp`、`MC5 +11.63 pp`），相对固定锚点 `A0`（`0.2192 / 0.3821 / 50.47%`）推动锚点位移 `MC1=1.948m` 并提升 `E2b` 召回 `+7.95 pp`，但 `E2c` 仅 `+0.58 pp`（未达 `+1.0 pp` 阈值，且呈 `students003 +1.26 pp / students001 +0.14 pp` 录制分裂），未能转化为下游稠密 `minADE/minFDE/J_cov`（`-0.47% / -0.44% / +0.25 pp`）改善；`S-Z` 验证集复现完全一致的机制分化。

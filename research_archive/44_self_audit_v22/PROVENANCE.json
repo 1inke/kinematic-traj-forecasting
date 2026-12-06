@@ -1,0 +1,26 @@
+{
+  "study": "SELF-AUDIT-V22",
+  "scope": "ETH_UCY_V22_ZERO_TRAINING_INTERACTION_DEPENDENCE_AUDIT_I0_I1_I2A_I2B",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "checkpoint_sources": {
+    "phase42_kaggle_t4": 66,
+    "phase43_local_rtx5070": 15,
+    "total_checkpoints": 81,
+    "total_evaluation_tasks": 87
+  },
+  "execution_backend": {
+    "platform": "local_workstation",
+    "accelerator": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "paired_windows_audited": 805404,
+    "inference_mode": "zero_training_eval_only"
+  },
+  "dual_track_i2_protocol": {
+    "I2a": "Same-fold test pool (different recording preferred; single-recording folds and dense tail fall back to |dt|>=20 frames with target ped_id excluded)",
+    "I2b": "Strict 100% cross-recording control sampled from same-fold train+val (plus cross test recording on univ)"
+  },
+  "excluded_artifacts": [
+    "self_audit_paired.csv (~159 MB per-target paired rows exceeding GitHub 100 MB file limit)",
+    "Per-run binary metric caches (per_run_cache/*.npz), split metadata caches (split_meta/*.npz), checkpoints (*.pt), and local logs (*.log)"
+  ]
+}
