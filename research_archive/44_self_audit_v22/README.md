@@ -70,6 +70,8 @@ Social Vulnerability `SV = (metric_Ix - metric_I0) / metric_I0 * 100%` (computed
 | `p43_S_Z_val_students/zara01_val_students` | `M1_v22s_L1_p09` | 0.3818 | +3.94% [-1.14, +10.88] | +15.89% [+11.71, +20.80] | +10.65% [+7.17, +14.40] | +2.27% / +9.67% |
 | `p43_S_Z_val_students/zara01_val_students` | `M1_v22s_fixanc_M16` | 0.3842 | +3.97% [-0.49, +10.18] | +12.12% [+8.84, +15.71] | +7.55% [+4.76, +10.62] | +1.85% / +11.25% |
 
+> **Supplementary Subgroup Diagnosis**: For why the coarse `<= 1.0 m` encounter tag appears diluted on UCY and how splitting into `enc_near_only` vs `enc_approach_gt15` / `enc_approach_and_hard` restores positive `I1` gradients across all 5 folds, see [ENCOUNTER_SUBGROUP_DIAGNOSIS.md](ENCOUNTER_SUBGROUP_DIAGNOSIS.md).
+
 ## 5. Reproducibility Verification
 
 ```bash

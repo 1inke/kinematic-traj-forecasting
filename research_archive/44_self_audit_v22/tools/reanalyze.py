@@ -68,6 +68,10 @@ def main() -> None:
     summary = strict_loads(ROOT / "results" / "SELF_AUDIT_SUMMARY.json")
     check_finite_tree(summary, "SELF_AUDIT_SUMMARY")
 
+    diag = strict_loads(ROOT / "results" / "ENCOUNTER_SUBGROUP_DIAGNOSIS.json")
+    check_finite_tree(diag, "ENCOUNTER_SUBGROUP_DIAGNOSIS")
+    assert set(diag["fold_composition"].keys()) == set(FOLDS_5)
+
     cache_files = sorted((ROOT / "results" / "per_run_cache").glob("*.json"))
     assert len(cache_files) == int(status["total_tasks"]) == int(status["passed_mc1_tasks"]) == 87
 
