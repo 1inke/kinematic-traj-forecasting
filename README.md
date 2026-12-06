@@ -4,6 +4,12 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Path-provider keep/remove mechanism test (EXP-PATH-KEEP, 2026-12-06)
+
+本机 RTX 5070 完成 48 个模型 × 32 项逐人保留/移除遮罩干预实验（`406.5s`；`MC1–MC5` 全通过，`MC4` 缓存与直接钩子前向最大差 `0.00e+00`）：在主分析（`full_tsa_L1`，`univ hard_yes`）上，**QA 机制验证 `D3` 为 `SUPPORT`**（`CROSS_SCENE`）——仅保留占总人数 `0.068`（中位 3 人）的真实未来路线者即保住 **`KR(D3) = +0.625`**（vs 随机对照 `+0.370`，净差异 `+0.255 CI[+0.048,+0.546]`），且经距离+威胁双重匹配、非同组筛选与两段录制拆分均稳健成立；**QB 可观测走廊 `D1`/`D2`/`D1_ctrv` 均判 `NOT_SUPPORT`**（`D1` `KR=-0.457` vs `+0.633`，净差异 `-1.089`，与 `D3` 重合 Jaccard 仅 `0.202`）；**QC 同人数截断对比相遇者 `T`**：`D3 vs T` 差 `+0.255`（**`PATH_BETTER`**），而 `D1 vs T` 差 `-1.049`（**`ENCOUNTER_BETTER`**）。依 §4.3 结论转向**基于学习（PnS 式标签或反事实影响）的第二级选邻监督**。
+
+[设计、结果与复核](research_archive/46_path_keep_v22/) · [状态](research_archive/46_path_keep_v22/STATUS.json)
+
 ## Interaction dependence heterogeneity follow-ups A1–A4 (EXP-SELF-AUDIT-2, 2026-12-06)
 
 在 `EXP-SELF-AUDIT`（Phase 44）的基础上完成 A1–A4 四项追加分析（CPU 重建 + 本机 RTX 5070 48 次 `I3` 同地异时 GPU 推理；`MC0`/`MC-A1-1..3` 误差 `0.0`，`MC-I3-9` 抽检误差 `<= 5.19e-08`）：**A1（`SUPPORT_A_DISTRACTED`，全 4 组全 5 折一致）**：`hard_no` 直行样本在 `I2a` 下主要由低 CV 威胁陌生人（`L` 箱 `tau > 2.5m`）带偏，`full_tsa_L1` 5 折 `L` 箱 `+0.2962 m`（vs `H` 箱 `+0.1542 m`，同箱 `I1 -0.0142 m`）；**A2**：按 `20` 轨迹门槛，剔除 `eth` 后的 4 折宏平均上 `hard_yes`（`+8.14%..+11.54%`）、`enc_approach_and_hard`（`+18.97%..+31.06%`）与 `fast_gt13`（`+6.88%..+10.92%`）95% CI 全严格 $>0$；**A3（`NOT_WORTH`，全 4 组一致）**：纯观测门 `G2_R1/R2` 留一折收益分别为 `+2.54%` / `+6.68%`，AUROC 仅 `0.662`（与 CSRS1 `0.63–0.64` 一致）；**A4（`PATH_BORROWING_II`，“借路”占主导）**：在通过 `MC-I3-2 >= 80%` 与 `MC-I3-7` 的可靠 3 折（`eth, hotel, zara01`）`hard_yes` 上，保留比例 `RF = (I1 - I3)/(I1 - I0)` 达 `full_tsa_L1 +0.849`、`R_mirror_prior +0.957`（`p43 A0` 在 `univ` 为 `+0.915`；`zara02` 因 `MC-I3-7` 失效标为 `INVALID_MC_I3_7`）。
