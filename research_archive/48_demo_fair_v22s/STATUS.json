@@ -1,0 +1,143 @@
+{
+  "study": "DEMO-FAIR-V22S",
+  "scope": "ETH_UCY_V22S_FAIR_DEMO_SOCIAL_CONTEXT_DECODER_RETEST",
+  "execution": "COMPLETE",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "total_runs": 111,
+  "mc_summary": {
+    "integrity_pass": true,
+    "MC1_pass": true,
+    "MC2_pass": true,
+    "MC3_pass": true,
+    "MC4_pass": false,
+    "MC4_frozen_encoder_triggered": true,
+    "MC5_pass": true,
+    "MC6_pass": true
+  },
+  "macro5_summary": {
+    "R_ART": {
+      "minFDE_mean": 0.366054218174755,
+      "minFDE_std": 0.005028526035840655,
+      "minADE_mean": 0.2225391952918039,
+      "J_cov_mean": 0.5520093591907785,
+      "mean_k_star": 6.750725850573121,
+      "acc_mean": 0.43416507387584913,
+      "jerk_p95": 4.567210812865885
+    },
+    "R_D0": {
+      "minFDE_mean": 0.35698250949756094,
+      "minFDE_std": 0.0026084005701034825,
+      "minADE_mean": 0.21585844231115647,
+      "J_cov_mean": 0.546891382896009,
+      "mean_k_star": 7.523043448173638,
+      "acc_mean": 0.37488270935617685,
+      "jerk_p95": 3.721613876420518
+    },
+    "S_D0": {
+      "minFDE_mean": 0.3615600314087404,
+      "minFDE_std": 0.004093866894535403,
+      "minADE_mean": 0.21864203496843437,
+      "J_cov_mean": 0.5397914184841177,
+      "mean_k_star": 7.424416987602119,
+      "acc_mean": 0.3802200632464321,
+      "jerk_p95": 3.7682254808255338
+    },
+    "S_D0_wide": {
+      "minFDE_mean": 0.35346399471933915,
+      "minFDE_std": 0.0052212510686281965,
+      "minADE_mean": 0.21448199980055668,
+      "J_cov_mean": 0.5496524554485855,
+      "mean_k_star": 7.430600922397308,
+      "acc_mean": 0.3661306464695773,
+      "jerk_p95": 3.6482123382423652
+    },
+    "S_D1": {
+      "minFDE_mean": 0.35385320026449557,
+      "minFDE_std": 0.0013096274170188366,
+      "minADE_mean": 0.21003944946438732,
+      "J_cov_mean": 0.5660318336680273,
+      "mean_k_star": 7.7398240439858625,
+      "acc_mean": 0.17129603779132127,
+      "jerk_p95": 1.6283089048455868
+    },
+    "S_D1_byp": {
+      "minFDE_mean": 0.35905897232556,
+      "minFDE_std": 0.001707531667305599,
+      "minADE_mean": 0.2165442622281619,
+      "J_cov_mean": 0.5576592155674368,
+      "mean_k_star": 7.568814781346817,
+      "acc_mean": 0.35618525528419714,
+      "jerk_p95": 3.5074952263673254
+    },
+    "H_D1": {
+      "minFDE_mean": 0.3536492320158966,
+      "minFDE_std": 0.0061244480489155715,
+      "minADE_mean": 0.21088982084237884,
+      "J_cov_mean": 0.5624564296291227,
+      "mean_k_star": 7.321675851847914,
+      "acc_mean": 0.16555171763698892,
+      "jerk_p95": 1.6995425484671032
+    }
+  },
+  "verdicts": {
+    "G1_S_D1_vs_S_D0": {
+      "pass": true,
+      "macro5_minFDE_gain_pct": 2.5866372898616405,
+      "macro5_ci95_pct": [
+        1.0550218293112554,
+        4.265745489876506
+      ],
+      "macro4_no_eth_gain_pct": 3.1432027521589516,
+      "macro4_ci95_pct": [
+        1.834719825456671,
+        4.447911095772918
+      ],
+      "univ_minFDE_gain_pct": 0.8476214057915658,
+      "univ_ci95_pct": [
+        -0.04366967173399063,
+        1.700621201191305
+      ]
+    },
+    "G2_S_D1_vs_S_D0_wide": {
+      "pass": false,
+      "macro5_minFDE_gain_pct": 0.6997851886415521,
+      "macro5_ci95_pct": [
+        -0.937958420509592,
+        1.959105178535906
+      ],
+      "macro4_no_eth_gain_pct": 1.9309852817603244
+    },
+    "U1_S_D1_state_ablation": {
+      "pass_time_mean_ge_0p5": true,
+      "clean_pass_with_shuffle_control": true,
+      "time_mean_macro5_degrad_pct": 330.77693856642287,
+      "time_mean_ci95_pct": [
+        295.926449681834,
+        378.4104810745055
+      ],
+      "shuffle_batch_macro5_degrad_pct": 41.7077625233985,
+      "shuffle_batch_ci95_pct": [
+        34.36332812611401,
+        51.83071416622902
+      ]
+    },
+    "explanatory": {
+      "S_D1_vs_S_D1_byp_macro5_gain_pct": 1.2730575727255515,
+      "S_D1_vs_S_D1_byp_ci95_pct": [
+        -0.1368925325419058,
+        2.4032592104697197
+      ],
+      "S_D1_vs_H_D1_macro5_gain_pct": -0.046750388212826,
+      "S_D1_vs_H_D1_ci95_pct": [
+        -1.2921954693480955,
+        1.4929319016630376
+      ],
+      "S_D0_vs_R_D0_macro5_gain_pct": -1.2439822520475656,
+      "S_D0_vs_R_D0_ci95_pct": [
+        -3.022415183119206,
+        0.1138370486266207
+      ]
+    },
+    "decision_7_3": "CAPACITY_GAIN_ONLY_NO_Q2"
+  }
+}

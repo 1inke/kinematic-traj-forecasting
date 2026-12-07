@@ -1,0 +1,15 @@
+{
+  "study": "N2-PAID-GATE-V22S",
+  "scope": "ETH_UCY_V22S_STAGE2_PAID_ADMISSION_GATE_N2",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_rtx5070": "MC1-MC5/MC8 synthetic tests + Stage 0 zero-training probe on Phase 43 A0 univ checkpoints + Stage 3 CPU statistical analysis",
+    "colab_t4_drive_stage1": "25 validation-only lambda-grid runs (5 folds x 5 lambdas x seed 42, zero test leakage)",
+    "colab_t4_drive_stage2": "60 main runs (4 arms x 5 folds x seeds 42..44, --lam-star 0.003)"
+  },
+  "excluded_artifacts": [
+    "stage1_all25_out.zip, stage2_all60_out.zip, n2_colab_package.zip",
+    "per-run METRICS.npz, RECALL_METRICS.npz, MECH.npz, and checkpoints (*.pt)"
+  ]
+}

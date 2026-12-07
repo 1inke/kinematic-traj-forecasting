@@ -4,6 +4,18 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Fair retest of DeMo-style social-context decoder (EXP-DEMO-FAIR, 2026-12-07)
+
+在 Kaggle T4（`k4` 4 折 90 runs）与 Colab T4（`eth` 21 runs）联合完成 **111/111 `PASS`** 公平复测（`MC1/MC2/MC3/MC5/MC6` 全通过，`MC4` 在 `univ` 及 5 折宏平均内通过、但在 4 个中小折偏离 `+15.1%..+37.0%` 触发 §8.4 标记）：**F1 旁路压制证实**（`S_D1_byp` `U1 time_mean` 仅 `-0.06%`，而去旁路 `S_D1` 恶化 **`+330.78%`**、`shuffle_batch +41.71%`，且 `S_D1` 比 `S_D1_byp` 五折 `minFDE` 高 `+1.27%`、`minADE +2.25%`）；主判据上 **`G1`（`S_D1 vs S_D0`）通过**（`+2.59% CI[+1.06%,+4.27%]`），但容量对照 **`G2`（`S_D1 vs S_D0_wide`）未过**（`+0.70% CI[-0.94%,+1.96%]`）；且社交上下文未胜过自身历史（`S_D1 vs H_D1 -0.05%`，在 `univ` 上 `H_D1` 显著优于 `S_D1` `+5.01%`、`R_ART` 优于全部查询解码器）。按 §7.3 判定为 **`CAPACITY_GAIN_ONLY_NO_Q2`**（`Q2` 不立项，解码端保持 `R_ART`）。
+
+[设计、结果与复核](research_archive/48_demo_fair_v22s/) · [状态](research_archive/48_demo_fair_v22s/STATUS.json)
+
+## Paid admission gate replacing self-loop Top-p (EXP-N2-GATE, 2026-12-07)
+
+在 Colab T4（Google Drive 断点持久化）完成 Stage 1 验证集选价（25/25 `PASS`）与 Stage 2 主实验（60/60 `PASS`），`MC1–MC8` 全通过（`MC7` `B0_A0 univ 0.3854` vs `0.3821`，差 `0.857%`）：Stage 1 无任何 $\lambda > 0$ 满足验证零保留率 $\le 10\%$（`0.003` 已达 `64.80%`），按 §5.2 回退 $\lambda^{\ast} = 0.003$ 并标为 `price_constrained = true`；`N2_0`（$\lambda=0$）5 折保留池 `95.7%`（`>=90%`，**`Q4 = PAID_NECESSARY`**，`§7.3 = FORM_VIABLE_SIGNAL_INSUFFICIENT`）；`N2_star` 5 折 `minFDE` 增益 `+1.74%`（主要由 `eth` s42 `+11.33%` 拉动，去 `eth` 仅 `+0.67%`），但在 `univ` 机制上 **`C3` 严重过剪**（`Z_hy=85.18%`，5 折 `Z=72.61%`）、**`C1` 反号**（`ΔZ=-2.87 pp`）、**`C2` 反号且 `D3` 暴跌**（`S_D1=51.99%`, `S_D3=44.92%`, `ΔS=-7.06 pp`），总判定 **`DO_NOT_ADOPT`**（需逐人反事实监督 `L2` 或转 `N5`）。
+
+[设计、结果与复核](research_archive/47_n2_paid_gate_v22s/) · [状态](research_archive/47_n2_paid_gate_v22s/STATUS.json)
+
 ## Path-provider keep/remove mechanism test (EXP-PATH-KEEP, 2026-12-06)
 
 本机 RTX 5070 完成 48 个模型 × 32 项逐人保留/移除遮罩干预实验（`406.5s`；`MC1–MC5` 全通过，`MC4` 缓存与直接钩子前向最大差 `0.00e+00`）：在主分析（`full_tsa_L1`，`univ hard_yes`）上，**QA 机制验证 `D3` 为 `SUPPORT`**（`CROSS_SCENE`）——仅保留占总人数 `0.068`（中位 3 人）的真实未来路线者即保住 **`KR(D3) = +0.625`**（vs 随机对照 `+0.370`，净差异 `+0.255 CI[+0.048,+0.546]`），且经距离+威胁双重匹配、非同组筛选与两段录制拆分均稳健成立；**QB 可观测走廊 `D1`/`D2`/`D1_ctrv` 均判 `NOT_SUPPORT`**（`D1` `KR=-0.457` vs `+0.633`，净差异 `-1.089`，与 `D3` 重合 Jaccard 仅 `0.202`）；**QC 同人数截断对比相遇者 `T`**：`D3 vs T` 差 `+0.255`（**`PATH_BETTER`**），而 `D1 vs T` 差 `-1.049`（**`ENCOUNTER_BETTER`**）。依 §4.3 结论转向**基于学习（PnS 式标签或反事实影响）的第二级选邻监督**。

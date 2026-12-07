@@ -1,0 +1,15 @@
+{
+  "study": "DEMO-FAIR-V22S",
+  "scope": "ETH_UCY_V22S_FAIR_DEMO_SOCIAL_CONTEXT_DECODER_RETEST",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_preflight": "MC1 gradient ratios, MC2 parameter matching, N=1/12/30 smoke, and CPU full 111-run bootstrap analysis",
+    "kaggle_t4_k4": "90 runs across univ (24), zara02 (24), zara01 (21), hotel (21) with --workers-per-gpu 1",
+    "colab_t4_drive_eth": "21 runs on eth fold with --workers-per-gpu 1"
+  },
+  "excluded_artifacts": [
+    "demo_fair_eth_out.zip, demo_fair_colab_package.zip",
+    "per-run METRICS.npz, U1_TIME_MEAN.npz, U1_SHUFFLE.npz, and kept univ checkpoints (*.pt)"
+  ]
+}
