@@ -1,0 +1,19 @@
+{
+  "study": "EXP-SELF-INFO-V22S",
+  "scope": "SELF_HISTORY_INFORMATION_CEILING_AND_ENCODER_RETENTION",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_preflight": "test_selfinfo_synth.py (20/20 PASS), test_selfinfo_smoke.py (15/15 PASS), RTX 5070 CUDA dump check",
+    "kaggle_t4x2_base30": "sky0911/exp-selfinfo-base-t4 (30/30 PASS, T1_BASE_K2/K8, 2154.6s)",
+    "kaggle_t4x2_self30": "sky0911/exp-selfinfo-self30-t4 (30/30 PASS, T1_SELF_K2/K8, 1906.2s)",
+    "colab_t4_self15": "n2known-t4-r2 (15/15 PASS, T1_SELF_K4, 4 workers/GPU, 2094.4s)",
+    "local_analysis": "analyze_selfinfo_t1.py + probe_selfinfo_t2.py (CPU-init-identical RTX 5070 GPU full-batch AdamW)"
+  },
+  "excluded_artifacts": [
+    "per-run METRICS.npz, EMB_test.npz, EMB_val.npz",
+    "selfinfo_*_results.zip",
+    "exp_selfinfo_deliverables.zip",
+    "*.log"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "study": "EXP-SELF-INFO",
+  "total_jobs": 75,
+  "completed_jobs": 75,
+  "failed_jobs": [],
+  "arms": [
+    "T1_SELF_K2",
+    "T1_SELF_K4",
+    "T1_SELF_K8",
+    "T1_BASE_K2",
+    "T1_BASE_K8"
+  ],
+  "folds": [
+    "eth",
+    "hotel",
+    "univ",
+    "zara01",
+    "zara02"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "execution_splits": {
+    "kaggle_base_30": {
+      "kernel": "sky0911/exp-selfinfo-base-t4",
+      "arms": ["T1_BASE_K2", "T1_BASE_K8"],
+      "completed_jobs": 30,
+      "elapsed_sec": 2154.581451965
+    },
+    "kaggle_self_30": {
+      "kernel": "sky0911/exp-selfinfo-self30-t4",
+      "arms": ["T1_SELF_K2", "T1_SELF_K8"],
+      "completed_jobs": 30,
+      "elapsed_sec": 1906.233634142
+    },
+    "colab_self_15": {
+      "session": "n2known-t4-r2",
+      "accelerator": "Tesla T4",
+      "arms": ["T1_SELF_K4"],
+      "completed_jobs": 15,
+      "elapsed_sec": 2094.421439321
+    }
+  }
+}
