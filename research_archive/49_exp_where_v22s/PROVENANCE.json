@@ -1,0 +1,17 @@
+{
+  "study": "EXP-WHERE-V22S",
+  "scope": "DIAGNOSTIC_LOCALIZATION_OF_SOCIAL_MINFDE_DEFICIT_L1_TO_L4",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_dataset_source": "sky0911/exp-where-assets-v1",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_preflight": "test_where_synth.py (25/25 PASS), test_where_e2e.py (E2E_PASS), test_where_train_smoke.py (TRAIN_SMOKE_PASS), and CUDA slot counterfactual sanity check",
+    "kaggle_t4x2_unified": "sky0911/exp-where-all-t4 v2 (P0 zero-training 27 models + E5/E4/E2a + E1[24] + E2b[9] + E3[36], elapsed 6177.1s)",
+    "local_reanalysis": "analyze_where_train.py re-run locally with --ref48-runs pointing to Phase 48 zara02 METRICS.npz"
+  },
+  "excluded_artifacts": [
+    "per-run METRICS.npz, E1_FEAT_ZERO.npz, and ckpt_latest.pt checkpoints",
+    "E5_WINDOWS.npz strata caches and E4_{arm}_s{seed}.npz counterfactual pair arrays",
+    "exp_where_results.zip, exp_where_deliverables.zip, and execution *.log files"
+  ]
+}

@@ -1,0 +1,144 @@
+--- research_archive/48_demo_fair_v22s/code/train_eval_demo_fair.py	2026-12-07 14:07:32.566784167 +0000
++++ train_eval_where.py	2026-12-07 14:58:26.429866986 +0000
+@@ -1,4 +1,7 @@
+-"""Training & evaluation script for EXP-DEMO-FAIR (shared A0 encoder + fair DeMo social-context decoders)."""
++"""EXP-WHERE training runner: a copy of Phase 48 train_eval_demo_fair.py with E1/E2b/E3 additions (see WHERE_TRAIN_PATCH.diff).
++
++Run from a directory where the Phase 48 code is importable (PYTHONPATH=<repo>/research_archive/48_demo_fair_v22s/code:<this dir>).
++"""
+ from __future__ import annotations
+ 
+ import argparse
+@@ -28,6 +31,10 @@
+ from eth_ucy_untruncated import SceneBatchSampler, UntruncatedETHUCYDataset, collate_scenes  # noqa: E402
+ from losses_v2b import decoder_v2b_loss  # noqa: E402
+ from metrics_v21 import compute_window_metrics  # noqa: E402
++import where_lib as W  # noqa: E402  (EXP-WHERE additions: E1 oracle arms, E3 loss arms, E2b subsampling)
++
++E1_ARMS = ("E1_SELF", "E1_BASE", "E1_CV", "E1_GT")
++E3_PREFIX = "E3_"  # E3_<name>, name in W.E3_ARMS: L_anc, F1_sl1, F2_ade, F3_anneal, F4_cls, L_v2b
+ 
+ 
+ def seed_all(seed: int) -> None:
+@@ -91,6 +98,14 @@
+ 
+ def build_model_and_spec(arm: str, device: str, seed: int) -> tuple[TrajectoryDemoFairModel, dict]:
+     seed_all(seed)
++    if arm in E1_ARMS:  # EXP-WHERE E1: R_ART configuration + oracle neighbour-future pool (same params in all 4 arms)
++        model, spec = W.build_e1_model(arm, device, seed)
++        model.dec_cfg = copy.deepcopy(spec["dec_cfg"])
++        return model, spec
++    if arm.startswith(E3_PREFIX):  # EXP-WHERE E3: the R_ART model; only the training loss differs
++        if arm[len(E3_PREFIX):] not in W.E3_ARMS:
++            raise ValueError(f"unknown E3 arm {arm}")
++        arm = "R_ART"
+     spec = ARM_SPECS_DEMO_FAIR[arm]
+     enc_cfg = copy.deepcopy(spec["enc_cfg"])
+     dec_cfg = copy.deepcopy(spec["dec_cfg"])
+@@ -127,6 +142,8 @@
+         avail_mask = batch["avail_mask"].to(device)
+         target_mask = batch["target_mask"].to(device)
+         p_cur = model.encoder.cfg.p_target
++        if hasattr(model, "set_batch_future"):  # EXP-WHERE E1 oracle arms only
++            model.set_batch_future(batch["future"].to(device), target_mask)
+ 
+         Y_world, logits, aux = model(
+             past, avail_mask, agent_mask, p_cur=p_cur, target_mask=target_mask, state_ablation=state_ablation
+@@ -238,6 +255,8 @@
+     anneal_p_epochs: int = 10,
+     keep_ckpt: bool = False,
+     device: str = "cuda",
++    subsample_targets: int = 0,
++    subsample_seed: int = 0,
+ ) -> dict:
+     out_path = Path(out_dir)
+     out_path.mkdir(parents=True, exist_ok=True)
+@@ -247,6 +266,9 @@
+ 
+     t_start = time.perf_counter()
+     train_ds = UntruncatedETHUCYDataset(data_root, fold=fold, split="train")
++    subsample_info = None
++    if subsample_targets > 0:  # EXP-WHERE E2b: keep whole training scenes until ~subsample_targets targets (same subset for all arms/seeds)
++        subsample_info = W.apply_subsample(train_ds, subsample_targets, seed=subsample_seed)
+     val_ds = UntruncatedETHUCYDataset(data_root, fold=fold, split="val")
+     test_ds = UntruncatedETHUCYDataset(data_root, fold=fold, split="test")
+ 
+@@ -326,11 +348,18 @@
+                 continue
+ 
+             past_aug, fut_aug = augment_scene_se2(past, future, aug_rng)
++            if hasattr(model, "set_batch_future"):  # EXP-WHERE E1: oracle features from the SAME augmented future
++                model.set_batch_future(fut_aug, target_mask)
+             Y_world, logits, aux = model(past_aug, avail_mask, agent_mask, p_cur=p_cur, target_mask=target_mask)
+-            loss, detail = decoder_v2b_loss(
+-                model, Y_world, logits, aux, fut_aug, target_mask, agent_mask,
+-                lam_anc=lam_anc, w_cls=w_cls, w_ts=w_ts, w_m=w_m, soft_weight=soft_cur,
+-            )
++            if arm.startswith(E3_PREFIX):
++                loss = W.e3_loss(logits, aux, fut_aug, target_mask, arm[len(E3_PREFIX):], epoch)
++                lv = float(loss.detach().item())
++                detail = {"total": lv, "reg": lv, "soft": 0.0, "cls": 0.0, "ts": 0.0, "m": 0.0}
++            else:
++                loss, detail = decoder_v2b_loss(
++                    model, Y_world, logits, aux, fut_aug, target_mask, agent_mask,
++                    lam_anc=lam_anc, w_cls=w_cls, w_ts=w_ts, w_m=w_m, soft_weight=soft_cur,
++                )
+             if not torch.isfinite(loss):
+                 raise FloatingPointError(f"Non-finite loss at epoch {epoch}: {detail}")
+ 
+@@ -406,6 +435,15 @@
+     m_file = out_path / "METRICS.npz"
+     np.savez_compressed(m_file, **test_metrics)
+     metrics_sha = sha256(m_file.read_bytes()).hexdigest()
++    e1_ablation_sum = None
++    if arm in ("E1_CV", "E1_GT"):  # EXP-WHERE MC-E1b: same trained weights, oracle features zeroed at test time
++        mode_saved = ema.module.mode
++        ema.module.mode = "zero"
++        try:
++            abl_m, e1_ablation_sum = evaluate_dataset(ema.module, test_ds, device=device, batch_size=batch_size)
++            np.savez_compressed(out_path / "E1_FEAT_ZERO.npz", **abl_m)
++        finally:
++            ema.module.mode = mode_saved
+ 
+     u1_tm_sum = None
+     u1_sh_sum = None
+@@ -443,6 +481,8 @@
+         "test_scenes": len(test_ds),
+         "test_targets": test_ds.total_targets,
+         "test_summary": test_sum,
++        "e1_feat_zero_summary": e1_ablation_sum,
++        "subsample": subsample_info,
+         "u1_time_mean_summary": u1_tm_sum,
+         "u1_shuffle_summary": u1_sh_sum,
+         "final_train_row": history[-1] if history else {},
+@@ -468,9 +508,12 @@
+     p.add_argument("--epochs", type=int, default=40)
+     p.add_argument("--batch-size", type=int, default=32)
+     p.add_argument("--keep-ckpt", action="store_true")
++    p.add_argument("--subsample-targets", type=int, default=0, help="EXP-WHERE E2b: e.g. 9874 (= univ training targets)")
++    p.add_argument("--subsample-seed", type=int, default=0)
++    p.add_argument("--device", default=None)
+     args = p.parse_args()
+ 
+-    dev = "cuda" if torch.cuda.is_available() else "cpu"
++    dev = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+     res = train_and_eval_demo_fair(
+         args.data,
+         args.out,
+@@ -481,13 +524,15 @@
+         batch_size=args.batch_size,
+         keep_ckpt=args.keep_ckpt,
+         device=dev,
++        subsample_targets=args.subsample_targets,
++        subsample_seed=args.subsample_seed,
+     )
+     ts = res["test_summary"]
+     u1_msg = ""
+     if res["u1_time_mean_summary"] is not None:
+         u1_msg = f" u1_tm_minFDE={res['u1_time_mean_summary']['minFDE']:.4f}"
+     print(
+-        f"DEMO_FAIR_DONE {args.fold} {args.arm} s{args.seed}: "
++        f"WHERE_DONE {args.fold} {args.arm} s{args.seed}: "
+         f"minFDE={ts['minFDE']:.4f} minADE={ts['minADE']:.4f} Jcov={ts['J_cov']:.4f} "
+         f"k={ts['mean_k_star']:.2f}{u1_msg} time={res['elapsed_sec']:.1f}s",
+         flush=True,

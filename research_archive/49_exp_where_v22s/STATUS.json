@@ -1,0 +1,112 @@
+{
+  "study": "EXP-WHERE-V22S",
+  "scope": "DIAGNOSTIC_LOCALIZATION_OF_SOCIAL_MINFDE_DEFICIT_L1_TO_L4",
+  "execution": "COMPLETE",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "zero_eval_models": 27,
+  "total_train_runs": 69,
+  "failed_jobs": [],
+  "elapsed_sec": 6177.1268429990005,
+  "mc_summary": {
+    "MC0_count": 21,
+    "MC0_all_pass": true,
+    "MC0_max_abs_diff": 3.324810399218947e-08,
+    "MC_E1c_share": 0.8187216071695603,
+    "MC_E1a_univ_pass": true,
+    "MC_E1a_univ_rel_pct": 0.6382844140333154,
+    "MC_E1a_zara01_pass": true,
+    "MC_E1a_zara01_rel_pct": 0.30327543115571903,
+    "MC_E2b_pass": true,
+    "MC_E2b_train_targets": 9912,
+    "MC_E3a_zara01_pass": true,
+    "MC_E3a_zara01_rel_pct": -1.8097264441534793,
+    "MC_E3a_eth_pass": false,
+    "MC_E3a_eth_rel_pct": 2.300443093216165,
+    "MC_E3b_eth_pass": true,
+    "MC_E3b_eth_rel_pct_median": -1.4512323649024124,
+    "MC_E3b_zara01_pass": true,
+    "MC_E3b_zara01_rel_pct_median": -2.1805451255029524
+  },
+  "verdicts": {
+    "E1_information_ceiling": {
+      "univ_BASE_over_SELF_minFDE_pct": 0.22953836361754115,
+      "univ_CV_over_BASE_minFDE_pct": 1.718648584594018,
+      "univ_GT_over_BASE_minFDE_pct": 10.58648913758466,
+      "univ_GT_over_BASE_group_pct": 16.242293226592412,
+      "univ_GT_over_BASE_nongroup_pct": 3.153137808876617,
+      "univ_GT_over_CV_nongroup_pct": 1.2396722873696655,
+      "zara01_BASE_over_SELF_minFDE_pct": 6.168781786940571,
+      "zara01_CV_over_BASE_minFDE_pct": 1.3766064090863406,
+      "zara01_GT_over_BASE_minFDE_pct": 20.520736845001387,
+      "zara01_GT_over_BASE_group_pct": 34.468229731719525,
+      "zara01_GT_over_BASE_nongroup_pct": -2.008242024689063
+    },
+    "E5_strata_and_collisions_univ": {
+      "N2_star_vs_B1_full_minFDE_all_pct": 0.1179739385843277,
+      "N2_star_vs_B1_full_minFDE_threat_pct": 0.07605186849832535,
+      "N2_star_vs_B1_full_top1_all_pct": 4.9872283935546875,
+      "N2_star_vs_B1_full_col02_all_pct": -4.086636697997555,
+      "S_D1_vs_R_ART_top1_all_pct": -1.9119387865066528,
+      "S_D1_vs_R_ART_col02_all_pct": 20.300995226151,
+      "S_D0_vs_R_ART_col02_all_pct": 19.273403997087147
+    },
+    "E4_ste_gradient_vs_counterfactual_N2_0": {
+      "rho_within_seeds": [
+        0.792056066305845,
+        0.6981091093471979,
+        0.7651559962445481
+      ],
+      "auroc_useful_seeds": [
+        0.8110228910981175,
+        0.7743232101529591,
+        0.8114915441239945
+      ],
+      "lam_eq_seeds": [
+        0.0002541907318140329,
+        0.0007737772004575478,
+        0.0010018312787109216
+      ],
+      "cross_seed_dminFDE_spearman": [
+        0.09772036209903649,
+        0.08175548875444791,
+        0.06634753205834332
+      ]
+    },
+    "E2a_token_cap_univ": {
+      "S_D0_score_cap6_rel_pct": -0.6989230503098542,
+      "S_D0_score_cap0_rel_pct": -7.150035979985092,
+      "S_D1_score_cap6_rel_pct": -0.039549655383619,
+      "S_D1_random_cap6_rel_pct": -1.1262709477722128,
+      "S_D1_score_cap0_rel_pct": -2.643618771201616,
+      "S_D1_score_cap0_top1_rel_pct": 3.8471741936103956
+    },
+    "E2b_data_volume_zara02": {
+      "full_S_D1_over_R_ART_minFDE_pct": 7.070304163348946,
+      "sub_S_D1_over_R_ART_minFDE_pct": 2.2762600242149635,
+      "sub_S_D1_over_R_ART_ci": [
+        -0.3125177262649378,
+        5.059153579134652
+      ],
+      "full_S_D1_over_S_D0_minFDE_pct": 4.59105098864787,
+      "sub_S_D1_over_S_D0_minFDE_pct": 0.7876150365365391
+    },
+    "E3_loss_factors": {
+      "eth_L_v2b_over_L_anc_pct": 9.77608904264972,
+      "eth_F2_ade_over_L_anc_pct": -21.585505855447007,
+      "eth_attribution_shares": {
+        "F1_sl1": 0.3874438982562416,
+        "F2_ade": -2.2079898987495734,
+        "F3_anneal": 0.1292613172311203,
+        "F4_cls": 0.36097100227217954
+      },
+      "zara01_L_v2b_over_L_anc_pct": 6.722322837064154,
+      "zara01_F2_ade_over_L_anc_pct": -6.492087090957862,
+      "zara01_attribution_shares": {
+        "F1_sl1": 0.3323026355013137,
+        "F2_ade": -0.9657505669265292,
+        "F3_anneal": -0.14692661271550772,
+        "F4_cls": -0.2347805173940962
+      }
+    }
+  }
+}

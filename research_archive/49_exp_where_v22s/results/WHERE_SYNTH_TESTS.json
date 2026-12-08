@@ -1,0 +1,165 @@
+{
+  "T1_per_target_loss_anc_equals_trajectory_loss": {
+    "pass": true,
+    "diff": 9.5367431640625e-07
+  },
+  "T2a_variant_L_anc_equals_phase47_loss": {
+    "pass": true,
+    "diff": -9.5367431640625e-07
+  },
+  "T2b_variant_L_v2b_equals_phase48_loss_epochs_1_4_11_30": {
+    "pass": true,
+    "max_diff": 0.0
+  },
+  "T3_nonpool_removal_zero_effect": {
+    "pass": true,
+    "n_pairs": 1508,
+    "n_nonpool": 676,
+    "max_abs": 0.0,
+    "n_pool_nonzero": 832
+  },
+  "T3b_slot_drop_nonadmitted_zero": {
+    "pass": true,
+    "n": 832,
+    "n_nonadmitted": 0,
+    "frac_admitted_nonzero": 1.0
+  },
+  "T3b2_never_admitted_slot_exact_zero": {
+    "pass": true,
+    "n_slot0": 52
+  },
+  "T3c_slot_drop_independent_across_targets": {
+    "pass": true
+  },
+  "T4a_price_gradient_matches_autograd": {
+    "pass": true,
+    "max_rel": 1.3564051926096e-07
+  },
+  "T4b_traj_gradient_finite_nonzero": {
+    "pass": true,
+    "n_slots": 832,
+    "median_abs_G": 4.292420726415003e-06,
+    "median_abs_P": 1.0446622582094278e-05
+  },
+  "T5a_cap_ge_pool_identical": {
+    "pass": true,
+    "max_diff": 0.0
+  },
+  "T5b_cap0_score_equals_cap0_random": {
+    "pass": true
+  },
+  "T5c_cap3_changes_output": {
+    "pass": true,
+    "mean_tokens_uncapped": 15.0
+  },
+  "T5d_restored_after_context": {
+    "pass": true
+  },
+  "T6a_zero_mode_equals_base_model": {
+    "pass": true,
+    "max_diff": 0.0
+  },
+  "T6b_masks_identical_across_modes": {
+    "pass": true,
+    "usable_slots": 730
+  },
+  "T6c_cv_feats_do_not_see_future_gt_feats_do": {
+    "pass": true
+  },
+  "T6d_cv_and_gt_outputs_differ": {
+    "pass": true
+  },
+  "T6f_no_own_future_leak_in_gt_mode": {
+    "pass": true
+  },
+  "T6e_cv_equals_gt_for_exact_cv_motion": {
+    "pass": true,
+    "max_diff": 0.0
+  },
+  "T7_self_only_invariant_to_others": {
+    "pass": true,
+    "max_diff": 0.0
+  },
+  "T8a_strata": {
+    "pass": true,
+    "threat": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "group": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "enc": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "d_obs": [
+      0.8,
+      2.0,
+      0.8,
+      23.76
+    ]
+  },
+  "T8b_collisions": {
+    "pass": true,
+    "col02": [
+      true,
+      true,
+      false,
+      false
+    ],
+    "col05": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "T9_subsample_hits_target": {
+    "pass": true,
+    "total": 9899,
+    "scenes": 510
+  },
+  "T10_e1_dropin_and_training": {
+    "pass": true,
+    "E1_SELF": 120724,
+    "E1_SELF_loss_first_last": [
+      57.111,
+      28.15
+    ],
+    "E1_SELF_pool_grad": 0.0,
+    "E1_SELF_refuses_without_future": true,
+    "E1_BASE": 120724,
+    "E1_BASE_loss_first_last": [
+      57.074,
+      29.206
+    ],
+    "E1_BASE_pool_grad": 0.0,
+    "E1_BASE_refuses_without_future": true,
+    "E1_CV": 120724,
+    "E1_CV_loss_first_last": [
+      57.074,
+      30.155
+    ],
+    "E1_CV_pool_grad": 1210.1952954530716,
+    "E1_CV_refuses_without_future": true,
+    "E1_GT": 120724,
+    "E1_GT_loss_first_last": [
+      57.074,
+      30.035
+    ],
+    "E1_GT_pool_grad": 3124.68603515625,
+    "E1_GT_refuses_without_future": true
+  },
+  "T11_e3_loss_dropin": {
+    "pass": true,
+    "dec_tgt_path_used": true
+  }
+}
