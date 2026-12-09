@@ -1,0 +1,23 @@
+{
+  "study": "EXP-BZ-NOISE-V22S",
+  "scope": "OBSERVATION_NOISE_AUGMENTATION_REAL_NOISE_BIWI_REWEIGHTING_AND_PRIOR_FREE_BEZIER_DIAGNOSTICS",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_preflight": "test_bzn_preflight.py on RTX 5070 (MC-V3/N1/W + 15-arm CUDA fwd/bwd + 8-arm 1-ep eth smoke)",
+    "kaggle_t4x2_stage_n": "sky0911/exp-bzn-stage-n-t4 (200/200 PASS, 2xT4 x 2 wpg, 11937.0s)",
+    "kaggle_t4x2_stage_r": "sky0911/exp-bzn-stage-r-t4 (100/100 PASS, 2xT4 x 2 wpg, 5913.6s)",
+    "kaggle_t4x2_stage_d": "sky0911/exp-bzn-stage-d-t4 (75/75 PASS, 2xT4 x 2 wpg, 4609.4s)",
+    "local_analysis": "run_analyze_bzn.py + analyze_bzn.py (375/375 runs, 5 folds x 15 arms x 5 seeds)"
+  },
+  "included_logs": [
+    "results/logs/exp-bzn-stage-n-t4.log",
+    "results/logs/exp-bzn-stage-r-t4.log",
+    "results/logs/exp-bzn-stage-d-t4.log"
+  ],
+  "excluded_artifacts": [
+    "per-run METRICS.npz",
+    "bzn_stage_*_results.zip",
+    "exp_bzn_deliverables.zip"
+  ]
+}
