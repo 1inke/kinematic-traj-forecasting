@@ -4,6 +4,10 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Free Bezier head center, prior, and parameterization optimization (EXP-BZ-OPT, 2026-12-09)
+
+- **Phase 53（`EXP-BZ-OPT`，`135/135 PASS`，`MC-A PASS`，`H-C SUPPORTED`，`H-A INCONCLUSIVE`）**：Stage 0 零训练诊断 + Kaggle 双内核并发完成 9 个贝塞尔自由头变体 × 5 折 × 3 种子（复用 Phase 52 `A0_R_ART`）。`H-C`（`C2_mean4 vs C0`）5/5 折精确同号（`eth +10.58% / hotel +7.26% / univ -6.16% / zara01 -2.03% / zara02 -5.16%`），因果证实自由贝塞尔头直接继承先验偏差；`H-B` 证实 UCY 精度收益来自显式末步 CV 先验（去先验 `C1` 在 UCY 与 `A0` 持平，但 `hotel` 立刻升 `+9.57%`），贝塞尔参数化本身贡献 3–4× 更低 `jerk_p95`；2×2 分解显示轻量门控 **`C3_gate`**（`macro5 +1.73%`，3/3 种子全正，`macro4=0.2904` 追平 `A0`）优于 `C5_gate_center`（`+1.58%`，因 `C4` 无监督中心头拉偏 `hotel/zara02`）；4 阶 `S1_order4`（`+1.07%`）略优于 5 阶，且推理折叠（`MC-G`）在 T4 上实测提速 ~26%（`0.935–0.963 ms`）。 [报告与复核](research_archive/53_exp_bzopt_v22s/) · [状态](research_archive/53_exp_bzopt_v22s/STATUS.json)
+
 ## Pedestrian-adapted Bezier control-point codebook decoder verification (EXP-CPCB, 2026-12-09)
 
 - **Phase 52（`EXP-CPCB`，`165/165 PASS`，主假设 `H1 REVERSED / SUCCESS_SCIENTIFIC_NEGATIVE`）**：Kaggle 双内核并发完成 11 臂 × 5 折 × 3 种子。`MC8` 基准复现精准通过（`A0_R_ART` 五折均值 `0.3670 m` vs Phase 48 `R_ART 0.3661 m`，偏差 `+0.24%`），`MC1/MC2/MC4/MC9` 全过。主验证假设 **`H1`（`A2_full vs A1B_free_IB`）显著反向**：4 主折去 `eth` 种子层面 `minFDE@20` 为 **`-5.10% [-7.29%, -2.91%]`**（`A2_full 0.3032` vs `A1B_free_IB 0.2885` vs `A0_R_ART 0.2904`；T4 延迟 `2.455 ms` vs `1.335 ms` / `0.765 ms`）。阶段 2 消融证实全部码本变体均劣于自由头，仅 `H6`（`P_mean` 头）显著为正（`+3.59%`），`H2`（离散度 $\sigma$）无可靠收益且 `L_cal` 在重尾 `eth` 折引发 `-19.10%` 退化；按预注册判据放弃 `PA-CPCB` 码本主线，保留简洁高效的 `R_ART`（或轻量自由贝塞尔头 `A1B_free_IB`）。 [报告与复核](research_archive/52_exp_cpcb_v22s/) · [状态](research_archive/52_exp_cpcb_v22s/STATUS.json)

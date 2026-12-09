@@ -1,0 +1,22 @@
+{
+  "study": "EXP-BZ-OPT-V22S",
+  "scope": "FREE_BEZIER_HEAD_CENTER_PRIOR_AND_PARAMETERIZATION_OPTIMIZATION",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_preflight": "test_bzopt_preflight.py (MC-B/D/E/G/I + C0==A1B + 6-arm 1-ep eth CUDA smoke)",
+    "stage0_diag": "stage0_diag.py on Phase 52 A0_R_ART vs A1B_free_IB METRICS.npz -> STAGE0_GROUPS.csv",
+    "kaggle_t4x2_stage1": "sky0911/exp-bzopt-stage1-t4 (90/90 PASS, 2xT4 x 2 wpg, 5588.1s)",
+    "kaggle_t4x2_stage2": "sky0911/exp-bzopt-stage2-t4 (45/45 PASS, 2xT4 x 2 wpg, 2843.3s)",
+    "local_analysis": "analyze_bzopt.py (135 new runs + 15 Phase 52 A0_R_ART runs)"
+  },
+  "included_logs": [
+    "results/logs/exp-bzopt-stage1-t4.log",
+    "results/logs/exp-bzopt-stage2-t4.log"
+  ],
+  "excluded_artifacts": [
+    "per-run METRICS.npz",
+    "bzopt_stage*_results.zip",
+    "exp_bzopt_deliverables.zip"
+  ]
+}
