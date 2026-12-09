@@ -4,6 +4,10 @@ Versioned research codebase, protocol governance, independent audit suite, and p
 
 > **Repository Sync Policy**: Tracked code, configuration manifests, documentation, and metric archives mirror the GitHub repository (`1inke/kinematic-traj-forecasting`), excluding raw datasets and binary model weights. Recent archives additionally retain compact, checksum-verified per-window analysis arrays for independent CPU aggregate reanalysis.
 
+## Pedestrian-adapted Bezier control-point codebook decoder verification (EXP-CPCB, 2026-12-09)
+
+- **Phase 52（`EXP-CPCB`，`165/165 PASS`，主假设 `H1 REVERSED / SUCCESS_SCIENTIFIC_NEGATIVE`）**：Kaggle 双内核并发完成 11 臂 × 5 折 × 3 种子。`MC8` 基准复现精准通过（`A0_R_ART` 五折均值 `0.3670 m` vs Phase 48 `R_ART 0.3661 m`，偏差 `+0.24%`），`MC1/MC2/MC4/MC9` 全过。主验证假设 **`H1`（`A2_full vs A1B_free_IB`）显著反向**：4 主折去 `eth` 种子层面 `minFDE@20` 为 **`-5.10% [-7.29%, -2.91%]`**（`A2_full 0.3032` vs `A1B_free_IB 0.2885` vs `A0_R_ART 0.2904`；T4 延迟 `2.455 ms` vs `1.335 ms` / `0.765 ms`）。阶段 2 消融证实全部码本变体均劣于自由头，仅 `H6`（`P_mean` 头）显著为正（`+3.59%`），`H2`（离散度 $\sigma$）无可靠收益且 `L_cal` 在重尾 `eth` 折引发 `-19.10%` 退化；按预注册判据放弃 `PA-CPCB` 码本主线，保留简洁高效的 `R_ART`（或轻量自由贝塞尔头 `A1B_free_IB`）。 [报告与复核](research_archive/52_exp_cpcb_v22s/) · [状态](research_archive/52_exp_cpcb_v22s/STATUS.json)
+
 ## Self-history information ceiling and known-leader gate diagnostics (EXP-SELF-INFO & EXP-N2-KNOWN, 2026-12-08)
 
 - **Phase 50（`EXP-N2-KNOWN`，`36/36 PASS`，判定 `INCONCLUSIVE / MC-A FAIL`）**：在 `univ`（`3,727` 条）与 `zara02`（`2,343` 条）测试集注入距目标中位 `1.85 cm` 的无噪/加噪真领航 `L` 与干扰项 `D`。`MC-T/P/B/C/D` 全过，但满注意力基线 `B1_inj` 利用无噪真领航 `L(0)` 的 `minFDE` 收益在 `univ` 仅 **`+0.78%`**、在 `zara02` 仅 **`+2.80%`**（均低于 `5%` 的 `MC-A` 门槛）；该弱信号下主臂 `N2_l1e2` 的 `P1`（`AR_L0 - AR_D`）仅 `+3.38 pp / +0.59 pp`、`N2_l5e2` 门控坍塌至 `~0%`（`P3 FAIL`），而固定物理规则 `W2C_inj` 反而达到 **`+6.41 pp / +18.73 pp`** 与最低 `Clean minFDE`。 [报告与复核](research_archive/50_exp_n2_known_v22s/) · [状态](research_archive/50_exp_n2_known_v22s/STATUS.json)

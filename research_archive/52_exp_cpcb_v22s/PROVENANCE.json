@@ -1,0 +1,18 @@
+{
+  "study": "EXP-CPCB-V22S",
+  "scope": "PA_CPCB_BEZIER_CONTROL_POINT_CODEBOOK_DECODER_VERIFICATION",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_preflight": "test_cpcb_preflight.py (CV exact <2.4e-7, all 11 arms param & CUDA fwd/bwd, 6-arm 1-epoch eth smoke)",
+    "kaggle_t4x2_stage1": "sky0911/exp-cpcb-stage1-t4 (75/75 PASS, 2xT4 x 2 wpg, 4662.1s)",
+    "kaggle_t4x2_stage2": "sky0911/exp-cpcb-stage2-t4 (90/90 PASS, 2xT4 x 2 wpg, 6050.7s)",
+    "local_analysis": "analyze_cpcb.py (165/165 runs, track-cluster 2000x bootstrap + seed t-CI + MC1-MC9)"
+  },
+  "excluded_artifacts": [
+    "per-run METRICS.npz",
+    "cpcb_stage*_results.zip",
+    "exp_cpcb_deliverables.zip",
+    "*.log"
+  ]
+}
