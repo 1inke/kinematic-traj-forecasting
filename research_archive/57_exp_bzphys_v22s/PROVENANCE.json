@@ -1,0 +1,24 @@
+{
+  "study": "EXP-BZ-PHYS-V22S",
+  "scope": "PHYSICS_HYPOTHESIS_MODES_18PLUS2_AND_CONFIRMATION_ROUND_SEEDS_47_51",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "execution_backends": {
+    "stage0_zero_train": "stage0_phys_oracle.py on local CPU (Phase 55 375 METRICS.npz -> STAGE0_DECISION=GO)",
+    "local_preflight": "test_bzphys_preflight.py on RTX 5070 (13-arm CUDA fwd/bwd + 5-arm 1-ep eth smoke PASS)",
+    "kaggle_t4x2_aux": "sky0911/exp-bzphys-aux-t4 (A0_P2, A0_P2_N2, C1inc_K18, C1_inc_noIB; 100/100 PASS, 2xT4 x 2 wpg, 5679.1s)",
+    "colab_t4_uz": "Colab T4 bzphys-t4 (9 arms on univ/zara02/zara01; 135/135 PASS, bzphys_colab_135.zip SHA-256 verified)",
+    "local_rtx5070_he": "Local RTX 5070 (9 arms on hotel/eth; 90/90 PASS, detached worker)",
+    "local_analysis": "analyze_bzphys.py (325/325 runs + E-stage +2cm test noise + MC-P1..P6/K18/L/E/N/REPRO)"
+  },
+  "included_logs": [
+    "results/logs/exp-bzphys-aux-t4.log",
+    "results/logs/train_colab.log",
+    "results/logs/local_rtx5070_he.log"
+  ],
+  "excluded_artifacts": [
+    "per-run METRICS.npz",
+    "bzphys_colab_135.zip",
+    "kaggle_out/aux/bzphys_results.zip"
+  ],
+  "protocol_sha256": "8e6aa31f9b058a4c4ebf1e2e24387296aae264b0824dc849a594b6906437d7e0"
+}
