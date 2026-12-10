@@ -1,0 +1,23 @@
+{
+  "study": "EXP-BZ-SEL-V22S",
+  "scope": "SELECTIVE_NOISE_GATING_INCREMENTAL_CONTROL_POINTS_AND_PRIOR_ATTRIBUTION",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "assets_sha256": "80454a42143610b51f77c4b4b946819bfc87a921b98384fa9459b7800add4933",
+  "execution_backends": {
+    "local_preflight": "test_bzsel_preflight.py on RTX 5070 (MC-V4/E/N/I + 15-arm CUDA fwd/bwd + 8-arm 1-ep eth smoke)",
+    "kaggle_t4x2_stage_s": "sky0911/exp-bzsel-stage-s-t4 (150/150 PASS, 2xT4 x 2 wpg, 9986.2s)",
+    "kaggle_t4x2_stage_i": "sky0911/exp-bzsel-stage-i-t4 (125/125 PASS, 2xT4 x 2 wpg, 8081.7s)",
+    "kaggle_t4x2_stage_a": "sky0911/exp-bzsel-stage-a-t4 (100/100 PASS, 2xT4 x 2 wpg, 5539.0s)",
+    "local_analysis": "run_analyze_bzsel.py + analyze_bzsel.py (375/375 runs + E-stage 1cm/2cm robustness)"
+  },
+  "included_logs": [
+    "results/logs/exp-bzsel-stage-s-t4.log",
+    "results/logs/exp-bzsel-stage-i-t4.log",
+    "results/logs/exp-bzsel-stage-a-t4.log"
+  ],
+  "excluded_artifacts": [
+    "per-run METRICS.npz",
+    "bzsel_stage_*_results.zip",
+    "exp_bzsel_deliverables.zip"
+  ]
+}
