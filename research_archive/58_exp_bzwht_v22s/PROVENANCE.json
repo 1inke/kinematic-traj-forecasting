@@ -1,0 +1,22 @@
+{
+  "study": "EXP-BZ-WHT-V22S",
+  "scope": "WHITENED_AND_SPEED_SCALED_INCREMENT_CONTROL_POINTS_T1_AND_T2",
+  "dataset_source": "sky0911/eth-ucy-raw-untruncated-v2",
+  "execution_backends": {
+    "unit_tests": "test_whiten_units.py on local CPU (29/29 PASS)",
+    "stage0_fit": "fit_whitening.py on local CPU (25 WHITEN_*.json, STAGE0=OK, cond_head=1.000)",
+    "local_preflight": "test_bzwht_preflight.py on RTX 5070 (6-arm 1-ep eth smoke PASS; fixed CUDA device bug at whiten_modes.py:218)",
+    "colab_l4_t1": "Colab L4 bzwht-l4 (6 arms x 5 folds x 5 seeds = 150/150 PASS, 4 workers/GPU)",
+    "colab_l4_t2": "Colab L4 bzwht-l4 (F_swht, C1_swht_iso x 5 folds x 5 seeds = 50/50 PASS, seamless chain)",
+    "local_analysis": "analyze_bzwht.py + report_bzwht.py (200/200 runs, B=2000 track-cluster bootstrap)"
+  },
+  "included_logs": [
+    "results/logs/train_colab.log",
+    "results/logs/train_colab_t2.log"
+  ],
+  "excluded_artifacts": [
+    "per-run METRICS.npz (200 files, ~210 MB, excluded per user instruction)",
+    "bzwht_all_200_results.zip",
+    "bzwht_bundle.zip"
+  ]
+}
